@@ -1,0 +1,99 @@
+---
+import Button from '@components/ui/Button.astro';
+import ColorStack from '@components/ui/ColorStack.astro';
+import DataGrid from '@components/ui/DataGrid.astro';
+import type { CarColor } from '@constants/colors';
+
+interface Props {
+  colors: [CarColor, ...CarColor[]];
+}
+
+const { colors } = Astro.props;
+const [first] = colors;
+---
+
+<color-picker class="block">
+  <ColorStack class="aspect-video rounded-3xl" sizes="100vw" />
+
+  <div class="grid justify-items-start gap-5 border-b border-pine/25 py-5 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:items-center">
+    <div aria-live="polite">
+      <h3 class="text-3xl font-bold" data-name>{first.name}</h3>
+      <p class="mt-1 text-sm text-moss" data-tagline>{first.tagline}</p>
+    </div>
+    <div class="flex flex-wrap gap-2 sm:gap-3" role="group" aria-label="Elegir color">
+      {
+        colors.map((color, index) => (
+          <button
+            type="button"
+            class="size-9 rounded-full ring-1 ring-black/20 transition-[scale,box-shadow] duration-150 ease-swift ring-inset hover:scale-110 active:scale-95 aria-pressed:shadow-[0_0_0_3px_var(--color-sand),0_0_0_5px_var(--color-pine)]"
+            style={`background:${color.swatch}`}
+            aria-label={color.name}
+            aria-pressed={index === 0 ? 'true' : 'false'}
+            data-swatch={index}
+            data-color={color.name}
+            data-tagline-value={color.tagline}
+            data-roof={color.roof}
+            data-finish={color.finish}
+          />
+        ))
+      }
+    </div>
+    <Button class="justify-self-stretch text-center sm:justify-self-start lg:justify-self-end" data-quote={first.name} data-quote-current="">Cotizar este color</Button>
+  </div>
+
+  <DataGrid
+    items={[
+      { label: 'Techo', value: first.roof },
+      { label: 'Acabado', value: first.finish },
+      { label: 'Carrocería', value: '3 o 5 puertas · 4x4' },
+    ]}
+  />
+</color-picker>
+
+<script>
+  import { gsap } from 'gsap';
+  import { showColor } from '@scripts/showColor';
+
+  class ColorPicker extends HTMLElement {
+    #events = new AbortController();
+
+    connectedCallback() {
+      this.#events = new AbortController();
+      const swatches = this.querySelectorAll<HTMLButtonElement>('[data-swatch]');
+      swatches.forEach((swatch) => {
+        swatch.addEventListener('click', () => this.#select(swatch, swatches), { signal: this.#events.signal });
+      });
+    }
+
+    disconnectedCallback() {
+      this.#events.abort();
+    }
+
+    #select(selected: HTMLButtonElement, swatches: NodeListOf<HTMLButtonElement>) {
+      const { swatch, color = '', taglineValue = '', roof = '', finish = '' } = selected.dataset;
+
+      const stack = this.querySelector('[data-stack]');
+      if (stack) showColor(stack, Number(swatch));
+      swatches.forEach((other) => other.setAttribute('aria-pressed', String(other === selected)));
+
+      this.#write('[data-name]', color);
+      this.#write('[data-tagline]', taglineValue);
+      this.#write('[data-field="Techo"]', roof);
+      this.#write('[data-field="Acabado"]', finish);
+
+      const quote = this.querySelector<HTMLButtonElement>('[data-quote-current]');
+      if (quote) quote.dataset.quote = color;
+
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const texts = this.querySelectorAll('[data-name], [data-tagline], [data-field]');
+      gsap.fromTo(texts, { y: 18, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.5, stagger: 0.05, ease: 'power3.out', overwrite: true });
+    }
+
+    #write(selector: string, text: string) {
+      const target = this.querySelector(selector);
+      if (target) target.textContent = text;
+    }
+  }
+
+  customElements.define('color-picker', ColorPicker);
+</script>

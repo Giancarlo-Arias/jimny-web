@@ -1,0 +1,58 @@
+---
+import ColorField from '@components/quote/ColorField.astro';
+import VersionField from '@components/quote/VersionField.astro';
+import Button from '@components/ui/Button.astro';
+import { fieldRules } from '@constants/form';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const field = 'h-12 w-full rounded-xl border border-line bg-paper px-4 text-base text-pine transition-colors focus:border-pine user-invalid:border-alert aria-invalid:border-alert';
+const error = 'min-h-5 text-sm font-normal text-alert';
+---
+
+<quote-form class:list={['block', className]}>
+  <form class="grid gap-4" method="dialog" autocomplete="off" novalidate>
+    <label class="grid gap-1.5 text-sm font-medium">
+      Nombre
+      <input class={field} name="name" required spellcheck="false" {...fieldRules.name.attributes} />
+      <span class={error} data-error="name" aria-live="polite"></span>
+    </label>
+    <label class="grid gap-1.5 text-sm font-medium">
+      Teléfono
+      <input class={field} name="phone" type="tel" inputmode="tel" required {...fieldRules.phone.attributes} />
+      <span class={error} data-error="phone" aria-live="polite"></span>
+    </label>
+    <div class="absolute -left-[9999px]" aria-hidden="true">
+      <label>
+        Sitio web
+        <input name="website" tabindex="-1" autocomplete="off" />
+      </label>
+    </div>
+    <VersionField />
+    <ColorField />
+    <Button class="mt-3" type="submit">Probar formulario</Button>
+    <p class="min-h-6 text-sm text-moss" role="status" data-status>Formulario de muestra: no envía ni guarda datos.</p>
+  </form>
+</quote-form>
+
+<script>
+  import { guardForm } from '@scripts/guardForm';
+
+  class QuoteForm extends HTMLElement {
+    #stop?: () => void;
+
+    connectedCallback() {
+      const form = this.querySelector('form');
+      if (form) this.#stop = guardForm(form);
+    }
+
+    disconnectedCallback() {
+      this.#stop?.();
+    }
+  }
+
+  customElements.define('quote-form', QuoteForm);
+</script>

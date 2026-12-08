@@ -1,0 +1,44 @@
+---
+import QuoteForm from '@components/quote/QuoteForm.astro';
+import ColorStack from '@components/ui/ColorStack.astro';
+import SectionTitle from '@components/ui/SectionTitle.astro';
+---
+
+<section class="page-gutter pt-4 pb-10 md:pb-16" id="contacto">
+  <contact-panel class="mx-auto grid max-w-[1500px] overflow-hidden rounded-[2rem] bg-paper lg:grid-cols-[1.4fr_1fr]">
+    <div class="m-3 grid aspect-[4/3] self-center md:m-4 [&_img]:object-[60%_50%]">
+      <ColorStack class="rounded-3xl transition-[visibility] duration-500 [grid-area:1/1]" sizes="(max-width: 1024px) 100vw, 60vw" />
+      <ColorStack class="invisible rounded-3xl transition-[opacity,visibility] duration-500 ease-glide [grid-area:1/1] [&.invisible]:opacity-0" version="5 puertas" sizes="(max-width: 1024px) 100vw, 60vw" />
+    </div>
+    <div class="p-6 md:p-12">
+      <SectionTitle>Su color lo espera</SectionTitle>
+      <p class="mt-3 text-moss">Elija la versión y el color, y vea cómo queda.</p>
+      <QuoteForm class="mt-8" />
+    </div>
+  </contact-panel>
+</section>
+
+<script>
+  import { showColor } from '@scripts/showColor';
+
+  class ContactPanel extends HTMLElement {
+    #events = new AbortController();
+
+    connectedCallback() {
+      this.#events = new AbortController();
+      this.addEventListener('change', ({ target }) => {
+        if (!(target instanceof HTMLInputElement)) return;
+        this.querySelectorAll<HTMLElement>('[data-stack]').forEach((stack) => {
+          if (target.name === 'color') showColor(stack, Number(target.dataset.index));
+          if (target.name === 'version') stack.classList.toggle('invisible', stack.dataset.stack !== target.value);
+        });
+      }, { signal: this.#events.signal });
+    }
+
+    disconnectedCallback() {
+      this.#events.abort();
+    }
+  }
+
+  customElements.define('contact-panel', ContactPanel);
+</script>

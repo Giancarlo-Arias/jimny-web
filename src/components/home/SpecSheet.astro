@@ -1,0 +1,31 @@
+---
+import SectionTitle from '@components/ui/SectionTitle.astro';
+import { specs } from '@constants/site';
+---
+
+<section class="page-gutter pb-14 md:pb-24" id="ficha">
+  <div class="mx-auto max-w-[1500px]">
+    <SectionTitle>Ficha técnica</SectionTitle>
+    <table class="mt-5 w-full md:mt-8 table-fixed border-collapse text-sm md:text-base">
+      <thead>
+        <tr class="border-b border-pine">
+          <th class="w-[34%] py-3 pr-3 text-left"><span class="sr-only">Dato</span></th>
+          <th class="py-3 pr-3 text-left font-semibold" scope="col">3 puertas</th>
+          <th class="py-3 text-left font-semibold" scope="col">5 puertas</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          specs.map(({ label, threeDoor, fiveDoor }) => (
+            <tr class="border-b border-line align-top">
+              <th class="py-2.5 pr-3 text-left md:py-4 font-normal text-moss" scope="row">{label}</th>
+              <td class="py-2.5 pr-3 font-medium md:py-4 tabular-nums">{threeDoor}</td>
+              <td class="py-2.5 font-medium md:py-4 tabular-nums">{fiveDoor}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+    <p class="mt-6 text-[13px] text-moss">Fichas técnicas de Suzuki Costa Rica. Pueden variar según la versión y sin previo aviso.</p>
+  </div>
+</section>

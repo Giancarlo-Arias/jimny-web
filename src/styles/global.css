@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-poppins);
+}
+
+@theme {
+  --color-sand: #f3f0e7;
+  --color-paper: #fffdf8;
+  --color-line: #ddd8c8;
+  --color-pine: #111111;
+  --color-moss: #575757;
+  --color-forest: #17231c;
+  --color-sun: #dce33a;
+  --color-alert: #b3261e;
+  --ease-swift: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-glide: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+}
+
+@utility page-gutter {
+  padding-inline: clamp(0.75rem, 2.5vw, 2rem);
+}
+
+@utility heading-xl {
+  font-size: clamp(2rem, 4.4vw, 3.75rem);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+::view-transition-group(root),
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  background-color: var(--color-sand);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.22s;
+  animation-timing-function: ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.01ms;
+  }
+}
+
+@layer base {
+  html {
+    @apply scroll-pt-28 md:scroll-pt-24;
+  }
+  body {
+    @apply bg-sand font-sans text-pine antialiased;
+  }
+  h1, h2, h3 {
+    @apply text-balance;
+  }
+  ::selection {
+    @apply bg-sun text-pine;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-3 outline-current;
+  }
+  button {
+    cursor: pointer;
+  }
+}

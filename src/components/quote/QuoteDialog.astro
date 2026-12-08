@@ -1,0 +1,85 @@
+---
+import Button from '@components/ui/Button.astro';
+import QuoteForm from '@components/quote/QuoteForm.astro';
+---
+
+<quote-dialog>
+  <dialog
+    class="drawer fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-md overflow-y-auto bg-sand p-8 text-pine sm:rounded-l-[2rem]"
+    aria-labelledby="quote-title"
+  >
+    <div class="flex items-start justify-between gap-4">
+      <h2 id="quote-title" class="text-2xl leading-tight font-bold">Pida su cotización</h2>
+      <Button variant="outline" size="sm" data-close="">Cerrar</Button>
+    </div>
+    <QuoteForm class="mt-10" />
+  </dialog>
+</quote-dialog>
+
+<style>
+  .drawer {
+    translate: 100% 0;
+    transition: translate 320ms var(--ease-drawer), overlay 320ms allow-discrete, display 320ms allow-discrete;
+  }
+  .drawer[open] {
+    translate: 0 0;
+  }
+  .drawer::backdrop {
+    background: rgb(23 35 28 / 0);
+    transition: background-color 320ms ease, overlay 320ms allow-discrete, display 320ms allow-discrete;
+  }
+  .drawer[open]::backdrop {
+    background: rgb(23 35 28 / 0.45);
+  }
+  @starting-style {
+    .drawer[open] {
+      translate: 100% 0;
+    }
+    .drawer[open]::backdrop {
+      background: rgb(23 35 28 / 0);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .drawer,
+    .drawer::backdrop {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  class QuoteDialog extends HTMLElement {
+    #events = new AbortController();
+
+    connectedCallback() {
+      const dialog = this.querySelector('dialog');
+      if (!dialog) return;
+
+      this.#events = new AbortController();
+      const { signal } = this.#events;
+
+      document.addEventListener('click', ({ target }) => {
+        const trigger = target instanceof Element ? target.closest<HTMLElement>('[data-quote]') : null;
+        if (!trigger) return;
+        const wanted = { color: trigger.dataset.quote, version: trigger.dataset.version };
+        this.querySelectorAll<HTMLInputElement>('input[type="radio"]').forEach((radio) => {
+          if (wanted[radio.name as keyof typeof wanted] !== radio.value) return;
+          radio.checked = true;
+          radio.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+        dialog.showModal();
+      }, { signal });
+
+      this.querySelector('[data-close]')?.addEventListener('click', () => dialog.close(), { signal });
+      dialog.addEventListener('click', (event) => {
+        if (event.target === dialog && event.offsetX < 0) dialog.close();
+      }, { signal });
+    }
+
+    disconnectedCallback() {
+      this.#events.abort();
+    }
+  }
+
+  customElements.define('quote-dialog', QuoteDialog);
+</script>

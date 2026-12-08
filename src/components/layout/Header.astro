@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import logo from '@assets/brand/logo.png';
+import Button from '@components/ui/Button.astro';
+import { navLinks } from '@constants/site';
+---
+
+<header class="page-gutter sticky top-0 z-10 border-b border-line bg-paper md:border-0 md:bg-transparent md:py-3">
+  <div class="mx-auto flex max-w-[1500px] flex-wrap items-center gap-x-4 pt-2 md:flex-nowrap md:rounded-full md:bg-paper/95 md:py-2 md:pr-2 md:pl-4 md:shadow-[0_8px_24px_-16px_rgb(23_35_28/0.45)]">
+    <a class="flex items-center gap-2.5 text-lg font-bold tracking-tight" href="/" aria-label="Ir al inicio" data-astro-prefetch>
+      <Image src={logo} alt="" width={32} height={32} densities={[1, 2]} loading="eager" />
+      Jimny
+    </a>
+    <nav class="order-last mt-2 flex w-full justify-between border-t border-line text-sm font-medium md:order-none md:mt-0 md:ml-auto md:w-auto md:justify-start md:gap-1 md:border-0" aria-label="Principal">
+      {
+        navLinks.map(({ href, label }) => (
+          <a class="px-1 py-3 transition-colors md:rounded-full md:px-4 md:py-2 md:hover:bg-sand" href={href}>{label}</a>
+        ))
+      }
+    </nav>
+    <Button class="max-md:ml-auto" size="sm" data-quote="">Cotizar</Button>
+  </div>
+</header>

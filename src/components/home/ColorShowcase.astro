@@ -1,0 +1,17 @@
+---
+import ColorCard from '@components/home/ColorCard.astro';
+import ColorPicker from '@components/home/ColorPicker.astro';
+import SectionTitle from '@components/ui/SectionTitle.astro';
+import { colors } from '@constants/colors';
+---
+
+<section class="page-gutter" id="colores">
+  <div class="mx-auto max-w-[1500px]">
+    <SectionTitle class="mb-10 text-center">Elija el suyo entre siete colores</SectionTitle>
+    <ColorPicker colors={colors} />
+    <div class="no-scrollbar -mx-3 flex snap-x snap-mandatory scroll-px-3 gap-3 overflow-x-auto px-3 pb-1 mt-8 sm:mx-0 sm:mt-16 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 lg:grid-cols-3">
+      {colors.slice(1).map((color) => <ColorCard color={color} />)}
+    </div>
+    <p class="mt-6 text-center text-[13px] text-moss">Colores de referencia sobre el 3 puertas. La disponibilidad y el tono real varían según mercado y versión.</p>
+  </div>
+</section>

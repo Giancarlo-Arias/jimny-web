@@ -1,0 +1,63 @@
+---
+import { getImage } from 'astro:assets';
+import finalFrame from '@assets/hero/final.png';
+import av1 from '@assets/hero/hero-av1.mp4';
+import h264 from '@assets/hero/hero.mp4';
+import firstFrame from '@assets/hero/poster.png';
+
+const poster = await getImage({ src: firstFrame, format: 'webp', quality: 82 });
+const final = await getImage({ src: finalFrame, format: 'webp', quality: 82 });
+---
+
+<hero-film class="page-gutter block" data-final={final.src}>
+  <div class="mx-auto max-w-[1500px] overflow-hidden rounded-3xl bg-line">
+    <video
+      class="block aspect-[4/3] max-h-[calc(100svh-150px)] w-full object-cover md:aspect-video"
+      muted
+      loop
+      playsinline
+      preload="none"
+      width="1920"
+      height="1080"
+      poster={poster.src}
+      aria-label="Líquido negro que toma la forma de un Suzuki Jimny"
+    >
+      <source src={av1} type='video/mp4; codecs="av01.0.09M.08"' />
+      <source src={h264} type="video/mp4" />
+    </video>
+  </div>
+</hero-film>
+
+<script>
+  import { playWhileVisible } from '@scripts/playWhileVisible';
+
+  class HeroFilm extends HTMLElement {
+    #stop?: () => void;
+    #frame = 0;
+
+    connectedCallback() {
+      this.#frame = requestAnimationFrame(() => this.#start());
+    }
+
+    #start() {
+      const video = this.querySelector('video');
+      if (!video) return;
+
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        video.replaceChildren();
+        video.poster = this.dataset.final ?? '';
+        video.load();
+        return;
+      }
+
+      this.#stop = playWhileVisible(video);
+    }
+
+    disconnectedCallback() {
+      cancelAnimationFrame(this.#frame);
+      this.#stop?.();
+    }
+  }
+
+  customElements.define('hero-film', HeroFilm);
+</script>

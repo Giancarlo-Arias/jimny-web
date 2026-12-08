@@ -1,0 +1,73 @@
+---
+import { Font, getImage } from 'astro:assets';
+import { ClientRouter } from 'astro:transitions';
+import logo from '@assets/brand/logo.png';
+import thumbnail from '@assets/brand/thumbnail.jpg';
+import Footer from '@components/layout/Footer.astro';
+import Header from '@components/layout/Header.astro';
+import QuoteDialog from '@components/quote/QuoteDialog.astro';
+import '@styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const favicon = await getImage({ src: logo, width: 64, height: 64, format: 'png' });
+const touchIcon = await getImage({ src: logo, width: 180, height: 180, format: 'png' });
+const share = await getImage({ src: thumbnail, width: 1200, height: 630, format: 'jpg' });
+const shareUrl = Astro.site ? new URL(share.src, Astro.site).href : share.src;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const structuredData = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: title,
+  description,
+  inLanguage: 'es',
+  ...(canonical && { url: canonical }),
+}).replaceAll('<', '\u003c');
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta http-equiv="Content-Security-Policy" content="form-action 'none'; object-src 'none'; base-uri 'self'" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta name="theme-color" content="#f3f0e7" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CR" />
+    <meta property="og:site_name" content="Suzuki Jimny · Concepto" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={shareUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Suzuki Jimny negro, siete colores" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={shareUrl} />
+    <link rel="icon" href={favicon.src} type="image/png" />
+    <link rel="apple-touch-icon" href={touchIcon.src} />
+    <script type="application/ld+json" is:inline set:html={structuredData}></script>
+    <Font cssVariable="--font-poppins" preload />
+    <ClientRouter />
+  </head>
+  <body>
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+    <QuoteDialog />
+  </body>
+</html>
+
+<script>
+  import '@scripts/animations';
+  import '@scripts/sectionTransitions';
+</script>

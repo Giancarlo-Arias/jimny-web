@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import Button from '@components/ui/Button.astro';
+import type { CarColor } from '@constants/colors';
+
+interface Props {
+  color: CarColor;
+}
+
+const { color } = Astro.props;
+---
+
+<article class="group w-[80%] flex-none snap-start rounded-3xl bg-paper p-3 sm:w-auto" data-reveal>
+  <figure class="aspect-video overflow-hidden rounded-2xl bg-line">
+    <Image
+      class="size-full scale-[1.18] object-cover transition-[scale] duration-500 ease-swift group-hover:scale-[1.24]"
+      src={color.photo}
+      alt={`Suzuki Jimny color ${color.name}`}
+      widths={[640, 960]}
+      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+      format="webp"
+      quality={82}
+    />
+  </figure>
+  <div class="flex items-center justify-between gap-3 px-2 pt-4 pb-1">
+    <div>
+      <h3 class="flex items-center gap-2 text-lg font-semibold">
+        <span class="size-3.5 flex-none rounded-full ring-1 ring-black/20 ring-inset" style={`background:${color.swatch}`} aria-hidden="true"></span>
+        {color.name}
+      </h3>
+      <p class="text-sm text-moss">{color.tagline}</p>
+    </div>
+    <Button variant="outline" size="sm" data-quote={color.name}>Cotizar</Button>
+  </div>
+</article>

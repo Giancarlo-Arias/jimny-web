@@ -1,0 +1,29 @@
+---
+import Button from '@components/ui/Button.astro';
+import { highlights } from '@constants/site';
+---
+
+<section class="page-gutter pt-10 pb-14 md:pt-16 md:pb-24">
+  <div class="mx-auto max-w-[1500px]">
+    <h1 class="text-[clamp(1.9rem,8vw,7.5rem)] leading-[1.1] font-extrabold tracking-[-0.04em]" data-split>
+      <span class="block">Compacto por fuera</span>{' '}
+      <span class="block md:text-right">Imparable por dentro</span>
+    </h1>
+    <div class="mt-6 grid gap-8 md:mt-12 md:gap-12 lg:grid-cols-[1fr_1.3fr] lg:items-end">
+      <div class="contents lg:block">
+        <p class="order-1 max-w-[42ch] text-lg text-moss lg:mb-7" data-fade>Chasis de largueros, ejes rígidos y reductora en un formato que cabe en cualquier parte.</p>
+        <Button class="order-3 text-center sm:justify-self-start" href="#colores" data-fade>Ver los colores</Button>
+      </div>
+      <dl class="order-2 grid grid-cols-3 divide-x divide-pine/20 lg:order-none">
+        {
+          highlights.map(({ label, value }) => (
+            <div class="flex flex-col-reverse justify-end px-3 first:pl-0 sm:px-8" data-fade>
+              <dt class="mt-2 text-sm text-moss">{label}</dt>
+              <dd class="text-[clamp(2.5rem,6vw,5.5rem)] leading-none font-light tracking-tight">{value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,22 @@
+---
+import { versions } from '@constants/versions';
+---
+
+<fieldset>
+  <legend class="text-sm font-medium">Versión</legend>
+  <div class="group relative mt-2 grid max-w-[21rem] grid-cols-2 rounded-xl bg-pine/6 p-1">
+    <span
+      class="pointer-events-none absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-lg bg-paper shadow-[0_1px_2px_rgb(0_0_0/0.08),0_2px_8px_rgb(0_0_0/0.08)] transition-[translate] duration-300 ease-glide group-has-[label:last-of-type>input:checked]:translate-x-full motion-reduce:transition-none"
+      aria-hidden="true"></span>
+    {
+      versions.map(({ name }, index) => (
+        <label class="relative cursor-pointer select-none">
+          <input class="peer sr-only" type="radio" name="version" value={name} checked={index === 0} />
+          <span class="grid h-11 place-items-center rounded-lg text-sm font-medium text-moss transition-[color,scale] duration-300 ease-glide peer-checked:font-semibold peer-checked:text-pine peer-focus-visible:outline-2 peer-focus-visible:outline-pine peer-active:scale-97 hover:text-pine">
+            {name}
+          </span>
+        </label>
+      ))
+    }
+  </div>
+</fieldset>

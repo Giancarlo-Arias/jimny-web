@@ -1,0 +1,64 @@
+---
+import { Image } from 'astro:assets';
+import trail from '@assets/offroad/trail.jpg';
+import SectionTitle from '@components/ui/SectionTitle.astro';
+import { features, stats } from '@constants/site';
+---
+
+<section class="mt-14 bg-forest text-sand md:mt-24" id="todoterreno">
+  <div class="relative overflow-hidden md:flex md:min-h-[min(88svh,820px)] md:items-end">
+    <div class="relative aspect-[4/3] md:absolute md:inset-x-0 md:-inset-y-[8%] md:aspect-auto" data-parallax>
+      <Image
+        class="size-full object-cover object-right md:object-[70%_50%]"
+        src={trail}
+        alt="Suzuki Jimny negro de 5 puertas subiendo un camino de montaña"
+        widths={[800, 1280, 1920]}
+        sizes="100vw"
+        format="webp"
+        quality={82}
+      />
+    </div>
+    <div class="absolute inset-x-0 top-0 aspect-[4/3] bg-linear-to-t from-forest via-transparent to-transparent md:inset-0 md:aspect-auto md:via-forest/35" aria-hidden="true"></div>
+    <div class="page-gutter relative w-full pt-6 md:pt-0 md:pb-10">
+      <div class="mx-auto max-w-[1500px]">
+        <SectionTitle class="text-[clamp(1.35rem,5.6vw,4.75rem)]!">
+          <span class="block">Donde termina el asfalto,</span>
+          <span class="block">sigue el Jimny</span>
+        </SectionTitle>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-gutter pt-8 pb-12 md:pt-12 md:pb-24">
+    <div class="mx-auto max-w-[1500px]">
+      <dl class="grid grid-cols-2 gap-x-5 gap-y-7 md:gap-x-8 md:gap-y-12 lg:grid-cols-4">
+        {
+          stats.map(({ value, unit, name, detail }) => (
+            <div class="border-t border-sun/50 pt-3 md:pt-5" data-reveal>
+              <dt class="text-sm font-semibold md:text-base">{name}</dt>
+              <dd>
+                <p class="my-2 flex items-baseline gap-1 text-sun">
+                  <strong class="text-[clamp(2.75rem,6vw,5.5rem)] leading-none font-bold tabular-nums" data-count>{value}</strong>
+                  <span class="text-2xl font-medium">{unit}</span>
+                </p>
+                <p class="max-w-[30ch] text-xs text-sand/70 md:text-sm">{detail}</p>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="mt-5 text-[13px] text-sand/60 md:mt-8">Cifras de la versión de 3 puertas.</p>
+
+      <ul class="mt-8 md:mt-20">
+        {
+          features.map(({ title, text }) => (
+            <li class="grid gap-1 border-t border-sand/15 py-4 md:grid-cols-2 md:items-baseline md:gap-8 md:py-8" data-reveal>
+              <h3 class="text-[clamp(1.25rem,3.4vw,3rem)] leading-tight font-semibold tracking-tight">{title}</h3>
+              <p class="max-w-[48ch] text-sm text-sand/70 md:text-lg">{text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

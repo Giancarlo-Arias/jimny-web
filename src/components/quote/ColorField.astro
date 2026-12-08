@@ -1,0 +1,24 @@
+---
+import { colors } from '@constants/colors';
+const [first] = colors;
+---
+
+<fieldset class="color-field">
+  <legend class="text-sm font-medium">
+    Color: <output class="font-semibold" data-color-name>{first.name}</output>
+  </legend>
+  <div class="mt-2 grid max-w-[21rem] grid-cols-7">
+    {
+      colors.map(({ name, swatch }, index) => (
+        <label class="grid h-11 cursor-pointer place-items-center rounded-full transition-[scale] duration-150 ease-swift active:scale-95" title={name}>
+          <input class="peer sr-only" type="radio" name="color" value={name} data-index={index} checked={index === 0} />
+          <span
+            class="size-8 rounded-full ring-1 ring-black/20 transition-[box-shadow,scale] duration-200 ease-swift ring-inset peer-checked:scale-110 peer-checked:shadow-[0_0_0_3px_var(--color-paper),0_0_0_5px_var(--color-pine)] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-8 peer-focus-visible:outline-pine"
+            style={`background:${swatch}`}
+          />
+          <span class="sr-only">{name}</span>
+        </label>
+      ))
+    }
+  </div>
+</fieldset>

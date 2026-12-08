@@ -1,0 +1,11 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<h2 class:list={['heading-xl', className]} data-split>
+  <slot />
+</h2>

@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets';
+import Button from '@components/ui/Button.astro';
+import SectionTitle from '@components/ui/SectionTitle.astro';
+import { versions } from '@constants/versions';
+---
+
+<section class="page-gutter py-14 md:py-24" id="versiones">
+  <div class="mx-auto max-w-[1500px]">
+    <SectionTitle class="mb-6 md:mb-10">Tres o cinco puertas</SectionTitle>
+    <div class="no-scrollbar -mx-3 flex snap-x snap-mandatory scroll-px-3 gap-3 overflow-x-auto px-3 pb-1 sm:mx-0 sm:grid sm:gap-8 sm:overflow-visible sm:px-0 lg:grid-cols-2">
+      {
+        versions.map(({ name, text, facts, photo }) => (
+          <article class="w-[85%] flex-none snap-start sm:w-auto" data-reveal>
+            <figure class="aspect-video overflow-hidden rounded-3xl bg-line">
+              <Image class="size-full object-cover" src={photo} alt={`Suzuki Jimny de ${name}`} widths={[640, 960, 1600]} sizes="(max-width: 1024px) 100vw, 50vw" format="webp" quality={82} />
+            </figure>
+            <h3 class="mt-5 text-3xl font-bold tracking-tight">{name}</h3>
+            <p class="mt-2 max-w-[48ch] text-moss">{text}</p>
+            <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-2 border-t border-pine/25 pt-4 text-sm font-medium">
+              {facts.map((fact) => <li>{fact}</li>)}
+            </ul>
+            <Button class="mt-4" variant="outline" size="sm" data-quote="" data-version={name}>Cotizar {name}</Button>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
