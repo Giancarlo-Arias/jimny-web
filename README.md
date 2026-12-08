@@ -2,6 +2,8 @@
 
 Página de una sola vista para el Suzuki Jimny en sus versiones de 3 y 5 puertas, con selector de colores, ficha técnica y formulario de muestra. Proyecto de portafolio.
 
+**Demo:** [jimny-web.vercel.app](https://jimny-web.vercel.app)
+
 ![Portada del sitio](docs/escritorio-portada.jpg)
 
 ## Escritorio
@@ -32,21 +34,9 @@ Página de una sola vista para el Suzuki Jimny en sus versiones de 3 y 5 puertas
 
 ## Móvil
 
-<p valign="top">
-  <img src="docs/movil-portada.jpg" alt="Portada en móvil" width="32%" align="top">
-  <img src="docs/movil-colores.jpg" alt="Colores en móvil" width="32%" align="top">
-  <img src="docs/movil-todoterreno.jpg" alt="4x4 en móvil" width="32%" align="top">
-</p>
+![Portada, colores y sección 4x4 en móvil](docs/movil-1.jpg)
 
-<p valign="top">
-  <img src="docs/movil-versiones.jpg" alt="Versiones en móvil" width="32%" align="top">
-  <img src="docs/movil-ficha.jpg" alt="Ficha técnica en móvil" width="32%" align="top">
-  <img src="docs/movil-contacto.jpg" alt="Contacto y pie en móvil" width="32%" align="top">
-</p>
-
-<p valign="top">
-  <img src="docs/movil-cotizar.jpg" alt="Panel de cotización en móvil" width="32%" align="top">
-</p>
+![Versiones, ficha técnica, contacto y cotización en móvil](docs/movil-2.jpg)
 
 ## Qué incluye
 
