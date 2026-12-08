@@ -29,7 +29,7 @@ import SectionTitle from '@components/ui/SectionTitle.astro';
       this.addEventListener('change', ({ target }) => {
         if (!(target instanceof HTMLInputElement)) return;
         this.querySelectorAll<HTMLElement>('[data-stack]').forEach((stack) => {
-          if (target.name === 'color') showColor(stack, Number(target.dataset.index));
+          if (target.name.startsWith('color') && stack.dataset.stack === target.dataset.version) showColor(stack, Number(target.dataset.index));
           if (target.name === 'version') stack.classList.toggle('invisible', stack.dataset.stack !== target.value);
         });
       }, { signal: this.#events.signal });

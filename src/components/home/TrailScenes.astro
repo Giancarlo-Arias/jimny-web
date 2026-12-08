@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+import trailDay from '@assets/offroad/trail-day.jpg';
+import trailSunset from '@assets/offroad/trail-sunset.jpg';
+
+const scenes = [
+  { photo: trailSunset, alt: 'Suzuki Jimny negro de 5 puertas subiendo un camino de montaña al atardecer' },
+  { photo: trailDay, alt: 'Suzuki Jimny rojo de 5 puertas cruzando un río de piedras' },
+];
+---
+
+<trail-scenes class="block size-full">
+  {
+    scenes.map(({ photo, alt }, index) => (
+      <Image
+        class:list={[
+          'absolute inset-0 size-full object-cover object-right md:object-[70%_50%]',
+          index > 0 && 'scale-106 opacity-0 blur-md transition-[opacity,scale,filter] duration-[1400ms] ease-swift data-active:scale-100 data-active:opacity-100 data-active:blur-none',
+        ]}
+        src={photo}
+        alt={alt}
+        widths={[800, 1280, 1920]}
+        sizes="100vw"
+        format="webp"
+        quality={82}
+        data-scene={index}
+        aria-hidden={index === 0 ? undefined : 'true'}
+      />
+    ))
+  }
+</trail-scenes>
+
+<script>
+  import { whileVisible } from '@scripts/whileVisible';
+
+  const SCENE_TIME = 5000;
+
+  class TrailScenes extends HTMLElement {
+    #stop?: () => void;
+    #timer?: number;
+    #current = 0;
+
+    connectedCallback() {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      this.#stop = whileVisible(
+        this,
+        (active) => {
+          window.clearInterval(this.#timer);
+          if (active) this.#timer = window.setInterval(() => this.#next(), SCENE_TIME);
+        },
+        { threshold: 0.4 },
+      );
+    }
+
+    disconnectedCallback() {
+      this.#stop?.();
+    }
+
+    #next() {
+      const scenes = this.querySelectorAll<HTMLImageElement>('[data-scene]');
+      this.#current = (this.#current + 1) % scenes.length;
+      scenes.forEach((scene, index) => {
+        if (index > 0) scene.toggleAttribute('data-active', index === this.#current);
+        scene.setAttribute('aria-hidden', String(index !== this.#current));
+      });
+    }
+  }
+
+  customElements.define('trail-scenes', TrailScenes);
+</script>

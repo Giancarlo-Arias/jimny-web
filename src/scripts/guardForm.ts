@@ -6,7 +6,6 @@ export function guardForm(form: HTMLFormElement) {
   const events = new AbortController();
   const { signal } = events;
   const status = form.querySelector('[data-status]');
-  const colorName = form.querySelector('[data-color-name]');
   let startedAt = performance.now();
 
   const say = (text: string) => {
@@ -26,14 +25,20 @@ export function guardForm(form: HTMLFormElement) {
     return valid;
   };
 
-
   form.addEventListener('input', ({ target }) => {
     if (!(target instanceof HTMLInputElement) || target.getAttribute('aria-invalid') !== 'true') return;
     if (target.name === 'name' || target.name === 'phone') check(target.name);
   }, { signal });
 
   form.addEventListener('change', ({ target }) => {
-    if (target instanceof HTMLInputElement && target.name === 'color' && colorName) colorName.textContent = target.value;
+    if (!(target instanceof HTMLInputElement)) return;
+    if (target.name === 'version') {
+      form.querySelectorAll<HTMLElement>('[data-colors]').forEach((group) => (group.hidden = group.dataset.colors !== target.value));
+    }
+    if (target.name.startsWith('color')) {
+      const colorName = target.closest('fieldset')?.querySelector('[data-color-name]');
+      if (colorName) colorName.textContent = target.value;
+    }
   }, { signal });
 
   form.addEventListener('submit', (event) => {
@@ -50,7 +55,6 @@ export function guardForm(form: HTMLFormElement) {
 
     form.reset();
     startedAt = performance.now();
-    if (colorName) colorName.textContent = new FormData(form).get('color')?.toString() ?? '';
     form.querySelectorAll('input[type="radio"]:checked').forEach((radio) => radio.dispatchEvent(new Event('change', { bubbles: true })));
     say('Datos válidos. Es una muestra: no se envió ni se guardó nada.');
   }, { signal });

@@ -35,16 +35,16 @@ export const highlights: DataItem[] = [
 ];
 
 export const stats: Stat[] = [
-  { value: 210, unit: 'mm', name: 'Altura libre', detail: 'Espacio bajo el carro para pasar piedras y surcos.' },
-  { value: 37, unit: '°', name: 'Ángulo de ataque', detail: 'La rampa que puede encarar sin tocar adelante.' },
-  { value: 28, unit: '°', name: 'Ángulo ventral', detail: 'La cresta que cruza sin quedar apoyado en la panza.' },
-  { value: 49, unit: '°', name: 'Ángulo de salida', detail: 'Lo que puede bajar sin arrastrar la cola.' },
+  { value: 210, unit: 'mm', name: 'Altura libre', detail: 'Distancia al suelo para pasar sobre piedras y huecos.' },
+  { value: 37, unit: '°', name: 'Ángulo de ataque', detail: 'La subida que puede iniciar sin golpear el frente.' },
+  { value: 28, unit: '°', name: 'Ángulo ventral', detail: 'Permite pasar lomas sin rozar por debajo.' },
+  { value: 49, unit: '°', name: 'Ángulo de salida', detail: 'Permite bajar sin golpear la parte de atrás.' },
 ];
 
 export const features: Feature[] = [
-  { title: 'Chasis de largueros', text: 'Estructura separada de la carrocería para aguantar torsión y golpes.' },
-  { title: 'Ejes rígidos', text: 'Suspensión de tres brazos con muelles: las ruedas siguen el terreno.' },
-  { title: 'Reductora 4L', text: 'Fuerza a baja velocidad para barro, piedra y pendientes fuertes.' },
+  { title: 'Chasis reforzado', text: 'Va separado de la carrocería y resiste mejor los golpes.' },
+  { title: 'Ejes rígidos', text: 'Las ruedas se mantienen en contacto con el suelo en terreno irregular.' },
+  { title: 'Tracción 4L', text: 'Más fuerza a baja velocidad para barro, piedras y subidas fuertes.' },
 ];
 
 export interface ComparisonRow {
@@ -58,7 +58,7 @@ export const specs: ComparisonRow[] = [
   { label: 'Potencia', threeDoor: '103 hp a 6 000 rpm', fiveDoor: '100 hp a 6 000 rpm' },
   { label: 'Torque', threeDoor: '134 Nm a 4 000 rpm', fiveDoor: '130 Nm a 4 000 rpm' },
   { label: 'Transmisión', threeDoor: 'Manual de 5 o automática de 4', fiveDoor: 'Manual de 5 o automática de 4' },
-  { label: 'Versiones', threeDoor: 'GL', fiveDoor: 'GL y GLX' },
+  { label: 'Versiones', threeDoor: 'GL manual y automática', fiveDoor: 'GL manual, GL automática y GLX automática' },
   { label: 'Largo', threeDoor: '3 485 mm', fiveDoor: '3 985 mm' },
   { label: 'Ancho', threeDoor: '1 645 mm', fiveDoor: '1 645 mm' },
   { label: 'Alto', threeDoor: '1 720 mm', fiveDoor: '1 720 mm' },

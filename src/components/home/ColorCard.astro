@@ -1,13 +1,14 @@
 ---
 import { Image } from 'astro:assets';
 import Button from '@components/ui/Button.astro';
-import type { CarColor } from '@constants/colors';
+import type { CarColor, VersionName } from '@constants/colors';
 
 interface Props {
   color: CarColor;
+  version: VersionName;
 }
 
-const { color } = Astro.props;
+const { color, version } = Astro.props;
 ---
 
 <article class="group w-[80%] flex-none snap-start rounded-3xl bg-paper p-3 sm:w-auto" data-reveal>
@@ -15,7 +16,7 @@ const { color } = Astro.props;
     <Image
       class="size-full scale-[1.18] object-cover transition-[scale] duration-500 ease-swift group-hover:scale-[1.24]"
       src={color.photo}
-      alt={`Suzuki Jimny color ${color.name}`}
+      alt={`Suzuki Jimny de ${version}, color ${color.name}`}
       widths={[640, 960]}
       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
       format="webp"
@@ -30,6 +31,6 @@ const { color } = Astro.props;
       </h3>
       <p class="text-sm text-moss">{color.tagline}</p>
     </div>
-    <Button variant="outline" size="sm" data-quote={color.name}>Cotizar</Button>
+    <Button variant="outline" size="sm" data-quote={color.name} data-version={version}>Cotizar</Button>
   </div>
 </article>

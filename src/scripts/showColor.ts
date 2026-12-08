@@ -7,32 +7,30 @@ export async function showColor(stack: Element, index: number) {
   if (!next || next === current) return;
 
   gsap.killTweensOf(layers);
-  gsap.set(layers, { clearProps: 'clipPath,transform' });
+  gsap.set(layers, { clearProps: 'opacity,filter' });
   layers.forEach((layer) => {
     layer.toggleAttribute('data-previous', layer === current);
     layer.toggleAttribute('data-active', layer === next);
     layer.setAttribute('aria-hidden', String(layer !== next));
   });
 
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  gsap.set(next, { clipPath: 'inset(0% 0% 0% 100%)' });
+  gsap.set(next, { opacity: 0 });
   next.loading = 'eager';
   await next.decode().catch(() => {});
   if (!next.hasAttribute('data-active')) return;
 
-  if (current) gsap.to(current, { scale: 1.08, duration: 0.9, ease: 'power3.inOut' });
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   gsap.fromTo(
     next,
-    { clipPath: 'inset(0% 0% 0% 100%)', scale: 1.16 },
+    { opacity: 0, filter: still ? 'none' : 'blur(6px)' },
     {
-      clipPath: 'inset(0% 0% 0% 0%)',
-      scale: 1,
-      duration: 0.9,
-      ease: 'power3.inOut',
+      opacity: 1,
+      filter: still ? 'none' : 'blur(0px)',
+      duration: still ? 0.2 : 0.55,
+      ease: 'power2.out',
       onComplete: () => {
         current?.removeAttribute('data-previous');
-        gsap.set(layers, { clearProps: 'clipPath,transform' });
+        gsap.set(layers, { clearProps: 'opacity,filter' });
       },
     },
   );

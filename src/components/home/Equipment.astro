@@ -1,0 +1,48 @@
+---
+import SectionTitle from '@components/ui/SectionTitle.astro';
+import { featureGroups, trimNames, trimRows } from '@constants/equipment';
+---
+
+<section class="page-gutter pt-14 md:pt-24" id="tecnologia">
+  <div class="mx-auto max-w-[1500px]">
+    <SectionTitle>Tecnología y seguridad</SectionTitle>
+    <div class="mt-6 grid gap-10 md:mt-10 md:grid-cols-2 md:gap-12">
+      {
+        featureGroups.map(({ name, items }) => (
+          <div data-reveal>
+            <h3 class="border-b border-pine pb-3 text-lg font-semibold">{name}</h3>
+            <ul>
+              {items.map(({ title, text }) => (
+                <li class="border-b border-line py-3.5">
+                  <h4 class="font-semibold">{title}</h4>
+                  <p class="mt-0.5 text-sm text-moss">{text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+
+    <h3 class="mt-12 text-2xl font-bold tracking-tight md:mt-20 md:text-3xl">Versiones del 5 puertas</h3>
+    <table class="mt-5 w-full table-fixed border-collapse text-[13px] md:mt-8 md:text-base">
+      <thead>
+        <tr class="border-b border-pine align-bottom">
+          <th class="w-[31%] py-3 pr-2 text-left"><span class="sr-only">Equipo</span></th>
+          {trimNames.map((trim) => <th class="py-3 pr-2 text-left font-semibold" scope="col">{trim}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {
+          trimRows.map(({ label, values }) => (
+            <tr class="border-b border-line align-top">
+              <th class="py-2.5 pr-2 text-left font-normal text-moss md:py-3.5" scope="row">{label}</th>
+              {values.map((value) => <td class:list={['py-2.5 pr-2 font-medium md:py-3.5', value === 'No' && 'text-moss/60']}>{value}</td>)}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+    <p class="mt-5 text-[13px] text-moss">Tecnología, seguridad y versiones del 5 puertas, según la ficha técnica de Suzuki Costa Rica. Puede variar sin previo aviso.</p>
+  </div>
+</section>

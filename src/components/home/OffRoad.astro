@@ -1,6 +1,5 @@
 ---
-import { Image } from 'astro:assets';
-import trail from '@assets/offroad/trail.jpg';
+import TrailScenes from '@components/home/TrailScenes.astro';
 import SectionTitle from '@components/ui/SectionTitle.astro';
 import { features, stats } from '@constants/site';
 ---
@@ -8,15 +7,7 @@ import { features, stats } from '@constants/site';
 <section class="mt-14 bg-forest text-sand md:mt-24" id="todoterreno">
   <div class="relative overflow-hidden md:flex md:min-h-[min(88svh,820px)] md:items-end">
     <div class="relative aspect-[4/3] md:absolute md:inset-x-0 md:-inset-y-[8%] md:aspect-auto" data-parallax>
-      <Image
-        class="size-full object-cover object-right md:object-[70%_50%]"
-        src={trail}
-        alt="Suzuki Jimny negro de 5 puertas subiendo un camino de montaña"
-        widths={[800, 1280, 1920]}
-        sizes="100vw"
-        format="webp"
-        quality={82}
-      />
+      <TrailScenes />
     </div>
     <div class="absolute inset-x-0 top-0 aspect-[4/3] bg-linear-to-t from-forest via-transparent to-transparent md:inset-0 md:aspect-auto md:via-forest/35" aria-hidden="true"></div>
     <div class="page-gutter relative w-full pt-6 md:pt-0 md:pb-10">

@@ -2,16 +2,83 @@
 import ColorCard from '@components/home/ColorCard.astro';
 import ColorPicker from '@components/home/ColorPicker.astro';
 import SectionTitle from '@components/ui/SectionTitle.astro';
-import { colors } from '@constants/colors';
+import VersionSwitch from '@components/ui/VersionSwitch.astro';
+import { palettes, versionNames, type VersionName } from '@constants/colors';
+
+const selected: VersionName = '5 puertas';
 ---
 
 <section class="page-gutter" id="colores">
-  <div class="mx-auto max-w-[1500px]">
-    <SectionTitle class="mb-10 text-center">Elija el suyo entre siete colores</SectionTitle>
-    <ColorPicker colors={colors} />
-    <div class="no-scrollbar -mx-3 flex snap-x snap-mandatory scroll-px-3 gap-3 overflow-x-auto px-3 pb-1 mt-8 sm:mx-0 sm:mt-16 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 lg:grid-cols-3">
-      {colors.slice(1).map((color) => <ColorCard color={color} />)}
+  <color-showcase class="mx-auto block max-w-[1500px]">
+    <SectionTitle class="mb-6 text-center">Elija su color</SectionTitle>
+    <fieldset class="mb-8">
+      <legend class="sr-only">Versión</legend>
+      <VersionSwitch class="mx-auto" name="showcase-version" selected={selected} />
+    </fieldset>
+    <div class="grid grid-cols-[minmax(0,1fr)]">
+      {
+        versionNames.map((version) => (
+          <div class:list={['bg-sand [grid-area:1/1]', version !== selected && 'invisible']} data-panel={version}>
+            <ColorPicker version={version} />
+            <div class:list={['no-scrollbar -mx-3 mt-8 flex snap-x snap-mandatory scroll-px-3 gap-3 overflow-x-auto px-3 pb-1 sm:mx-0 sm:mt-16 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0', version === '5 puertas' ? 'xl:grid-cols-4' : 'lg:grid-cols-3']}>
+              {palettes[version].map((color) => <ColorCard color={color} version={version} />)}
+            </div>
+          </div>
+        ))
+      }
     </div>
-    <p class="mt-6 text-center text-[13px] text-moss">Colores de referencia sobre el 3 puertas. La disponibilidad y el tono real varían según mercado y versión.</p>
-  </div>
+  </color-showcase>
 </section>
+
+<script>
+  import { gsap } from 'gsap';
+
+  class ColorShowcase extends HTMLElement {
+    #events = new AbortController();
+
+    connectedCallback() {
+      this.#events = new AbortController();
+      this.addEventListener('change', ({ target }) => {
+        if (target instanceof HTMLInputElement && target.name === 'showcase-version') this.#show(target.value);
+      }, { signal: this.#events.signal });
+    }
+
+    disconnectedCallback() {
+      this.#events.abort();
+    }
+
+    async #show(version: string) {
+      const [under, over] = this.querySelectorAll<HTMLElement>('[data-panel]');
+      if (!under || !over) return;
+      const next = over.dataset.panel === version ? over : under;
+
+      gsap.set(next.querySelectorAll('[data-reveal]'), { y: 0, autoAlpha: 1 });
+      const photo = next.querySelector<HTMLImageElement>('[data-active]');
+      if (photo) {
+        photo.loading = 'eager';
+        await photo.decode().catch(() => {});
+      }
+      if (this.querySelector<HTMLInputElement>('input[name="showcase-version"]:checked')?.value !== version) return;
+
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const hidden = { opacity: 0, filter: still ? 'none' : 'blur(8px)' };
+      const shown = { opacity: 1, filter: still ? 'none' : 'blur(0px)' };
+
+      gsap.killTweensOf(over);
+      if (over.classList.contains('invisible')) gsap.set(over, hidden);
+      under.classList.remove('invisible');
+      over.classList.remove('invisible');
+      gsap.to(over, {
+        ...(next === over ? shown : hidden),
+        duration: still ? 0.2 : 0.65,
+        ease: 'power2.inOut',
+        onComplete: () => {
+          (next === over ? under : over).classList.add('invisible');
+          gsap.set(over, { clearProps: 'opacity,filter' });
+        },
+      });
+    }
+  }
+
+  customElements.define('color-showcase', ColorShowcase);
+</script>

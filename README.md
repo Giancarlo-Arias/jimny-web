@@ -16,6 +16,16 @@ Página de una sola vista para el Suzuki Jimny en sus versiones de 3 y 5 puertas
 
 ![4x4 en escritorio](docs/escritorio-todoterreno.jpg)
 
+![Segunda escena 4x4 en escritorio](docs/escritorio-todoterreno-rio.jpg)
+
+### Interior
+
+![Interior en escritorio](docs/escritorio-interior.jpg)
+
+### Tecnología y seguridad
+
+![Tecnología, seguridad y versiones en escritorio](docs/escritorio-tecnologia.jpg)
+
 ### Versiones
 
 ![Versiones en escritorio](docs/escritorio-versiones.jpg)
@@ -36,14 +46,17 @@ Página de una sola vista para el Suzuki Jimny en sus versiones de 3 y 5 puertas
 
 ![Portada, colores y sección 4x4 en móvil](docs/movil-1.jpg)
 
-![Versiones, ficha técnica, contacto y cotización en móvil](docs/movil-2.jpg)
+![Segunda escena 4x4, interior, tecnología y versiones en móvil](docs/movil-2.jpg)
+
+![Modelos, ficha técnica, contacto y cotización en móvil](docs/movil-3.jpg)
 
 ## Qué incluye
 
-- Selector de siete colores con transición animada.
+- Selector de color por versión, con los colores de Suzuki Costa Rica y transición animada.
 - Vista previa del color y la versión dentro del formulario.
+- Escenas 4x4 y video de portada que solo se mueven mientras están en pantalla.
+- Interior, tecnología, seguridad y comparación de versiones.
 - Animaciones al hacer scroll con GSAP y transiciones entre secciones.
-- Video de portada que solo se reproduce mientras está en pantalla.
 - Diseño adaptable, con menú visible en móvil, y respeto por la opción de reducir movimiento.
 - Imágenes optimizadas, metadatos SEO y datos estructurados.
 - Formulario con validación y trampa para bots. No envía ni guarda datos.

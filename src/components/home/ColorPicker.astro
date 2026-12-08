@@ -2,18 +2,19 @@
 import Button from '@components/ui/Button.astro';
 import ColorStack from '@components/ui/ColorStack.astro';
 import DataGrid from '@components/ui/DataGrid.astro';
-import type { CarColor } from '@constants/colors';
+import { palettes, type VersionName } from '@constants/colors';
 
 interface Props {
-  colors: [CarColor, ...CarColor[]];
+  version: VersionName;
 }
 
-const { colors } = Astro.props;
+const { version } = Astro.props;
+const colors = palettes[version];
 const [first] = colors;
 ---
 
 <color-picker class="block">
-  <ColorStack class="aspect-video rounded-3xl" sizes="100vw" />
+  <ColorStack class="aspect-video rounded-3xl" version={version} sizes="100vw" />
 
   <div class="grid justify-items-start gap-5 border-b border-pine/25 py-5 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:items-center">
     <div aria-live="polite">
@@ -38,14 +39,14 @@ const [first] = colors;
         ))
       }
     </div>
-    <Button class="justify-self-stretch text-center sm:justify-self-start lg:justify-self-end" data-quote={first.name} data-quote-current="">Cotizar este color</Button>
+    <Button class="justify-self-stretch text-center sm:justify-self-start lg:justify-self-end" data-quote={first.name} data-version={version} data-quote-current="">Cotizar este color</Button>
   </div>
 
   <DataGrid
     items={[
       { label: 'Techo', value: first.roof },
       { label: 'Acabado', value: first.finish },
-      { label: 'Carrocería', value: '3 o 5 puertas · 4x4' },
+      { label: 'Carrocería', value: `${version} · 4x4` },
     ]}
   />
 </color-picker>
@@ -86,7 +87,7 @@ const [first] = colors;
 
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const texts = this.querySelectorAll('[data-name], [data-tagline], [data-field]');
-      gsap.fromTo(texts, { y: 18, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.5, stagger: 0.05, ease: 'power3.out', overwrite: true });
+      gsap.fromTo(texts, { y: 6, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.3, stagger: 0.03, ease: 'power3.out', overwrite: true });
     }
 
     #write(selector: string, text: string) {

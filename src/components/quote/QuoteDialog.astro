@@ -61,9 +61,10 @@ import QuoteForm from '@components/quote/QuoteForm.astro';
       document.addEventListener('click', ({ target }) => {
         const trigger = target instanceof Element ? target.closest<HTMLElement>('[data-quote]') : null;
         if (!trigger) return;
-        const wanted = { color: trigger.dataset.quote, version: trigger.dataset.version };
+        const { quote, version = '' } = trigger.dataset;
+        const wanted: Record<string, string> = { version, [`color-${version}`]: quote ?? '' };
         this.querySelectorAll<HTMLInputElement>('input[type="radio"]').forEach((radio) => {
-          if (wanted[radio.name as keyof typeof wanted] !== radio.value) return;
+          if (wanted[radio.name] !== radio.value) return;
           radio.checked = true;
           radio.dispatchEvent(new Event('change', { bubbles: true }));
         });

@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import SectionTitle from '@components/ui/SectionTitle.astro';
+import { equipment, interiorShots } from '@constants/interior';
+---
+
+<section class="page-gutter pt-14 md:pt-24" id="interior">
+  <div class="mx-auto max-w-[1500px]">
+    <SectionTitle class="max-w-[18ch]">Un interior hecho para el camino</SectionTitle>
+
+    <ul class="no-scrollbar -mx-3 mt-6 flex snap-x snap-mandatory scroll-px-3 gap-3 overflow-x-auto px-3 md:mx-0 md:mt-10 md:grid md:grid-cols-12 md:gap-4 md:overflow-visible md:px-0">
+      {
+        interiorShots.map(({ title, text, alt, wide, photo }) => (
+          <li class:list={['w-[82%] shrink-0 snap-start md:w-auto', wide ? 'md:col-span-7' : 'md:col-span-5']} data-reveal>
+            <figure class="group relative aspect-[4/5] h-full overflow-hidden rounded-3xl bg-pine md:aspect-auto md:h-[clamp(18rem,36vw,34rem)]">
+              <Image
+                class="size-full object-cover transition-[scale] duration-700 ease-swift motion-safe:group-hover:scale-[1.04]"
+                src={photo}
+                alt={alt}
+                widths={[480, 800, 1200]}
+                sizes="(max-width: 768px) 82vw, 58vw"
+                format="webp"
+                quality={82}
+              />
+              <figcaption class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/85 via-black/50 to-transparent px-5 pt-20 pb-5 text-sand md:px-7 md:pb-6">
+                <h3 class="text-xl font-semibold tracking-tight md:text-2xl">{title}</h3>
+                <p class="mt-1 max-w-[40ch] text-sm text-sand/80">{text}</p>
+              </figcaption>
+            </figure>
+          </li>
+        ))
+      }
+    </ul>
+
+    <dl class="mt-8 grid grid-cols-2 gap-x-5 gap-y-6 md:mt-12 md:gap-x-8 lg:grid-cols-4">
+      {
+        equipment.map(({ label, value }) => (
+          <div class="border-t border-pine/20 pt-3 md:pt-4" data-reveal>
+            <dt class="text-sm text-moss">{label}</dt>
+            <dd class="mt-1 font-semibold md:text-lg">{value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p class="mt-5 text-[13px] text-moss">Datos del 5 puertas según Suzuki Costa Rica. Imágenes de referencia.</p>
+  </div>
+</section>

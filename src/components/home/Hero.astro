@@ -9,7 +9,7 @@ const poster = await getImage({ src: firstFrame, format: 'webp', quality: 82 });
 const final = await getImage({ src: finalFrame, format: 'webp', quality: 82 });
 ---
 
-<hero-film class="page-gutter block" data-final={final.src}>
+<hero-film class="page-gutter block pt-3 md:pt-0" data-final={final.src}>
   <div class="mx-auto max-w-[1500px] overflow-hidden rounded-3xl bg-line">
     <video
       class="block aspect-[4/3] max-h-[calc(100svh-150px)] w-full object-cover md:aspect-video"

@@ -1,10 +1,10 @@
 ---
 import { Image } from 'astro:assets';
-import { colors } from '@constants/colors';
+import { palettes, type VersionName } from '@constants/colors';
 
 interface Props {
   sizes: string;
-  version?: '3 puertas' | '5 puertas';
+  version?: VersionName;
   class?: string;
 }
 
@@ -13,10 +13,10 @@ const { sizes, version = '3 puertas', class: className } = Astro.props;
 
 <figure class:list={['relative isolate overflow-hidden bg-line', className]} data-stack={version}>
   {
-    colors.map((color, index) => (
+    palettes[version].map((color, index) => (
       <Image
         class="layer absolute inset-0 size-full object-cover"
-        src={version === '5 puertas' ? color.photoFive : color.photo}
+        src={color.photo}
         alt={`Suzuki Jimny de ${version}, color ${color.name}`}
         widths={[640, 960, 1600]}
         sizes={sizes}
