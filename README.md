@@ -92,4 +92,4 @@ src/
 
 ## Aviso
 
-Sitio de concepto, sin relación oficial con Suzuki Motor Corporation.
+Sitio de concepto para portafolio, sin relación oficial con Suzuki. Imágenes y video generados o editados con IA; son ilustrativos. Las marcas pertenecen a sus dueños.
